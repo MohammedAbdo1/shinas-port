@@ -87,14 +87,9 @@ h1 .grad{background:linear-gradient(100deg,#fff 20%,var(--aqua) 100%);-webkit-ba
 @keyframes ring{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.55);opacity:0}}
 .cta{--dir:1}
 html[dir=ltr] .cta{--dir:-1}
-.cta svg{width:24px;height:24px;animation:chase 1.8s var(--ease) infinite}
-.cta:hover svg{animation-duration:.9s}
-@keyframes chase{
-  0%{transform:translateX(0);opacity:1}
-  45%{transform:translateX(calc(var(--dir)*-13px));opacity:0}
-  46%{transform:translateX(calc(var(--dir)*13px));opacity:0}
-  100%{transform:translateX(0);opacity:1}
-}
+.cta svg{width:24px;height:24px;animation:nudge-arrow 1.6s ease-in-out infinite}
+.cta:hover svg{animation-duration:.8s}
+@keyframes nudge-arrow{0%,100%{transform:translateX(0)}50%{transform:translateX(calc(var(--dir)*-5px))}}
 .cta .txt{padding-inline-start:6px}
 
 /* Gallery accordion */
@@ -249,6 +244,7 @@ html[dir=ltr] .modal.open .opt:hover{transform:translateX(4px)}
   .bar-nav{height:60px;padding:0 10px 0 16px}
   .logo img{height:38px}
   .scroll{display:none}
+  .counter{display:none}
   .foot{justify-content:center;flex-direction:column;gap:12px}
   .dots{display:flex!important}
 }
