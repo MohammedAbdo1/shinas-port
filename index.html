@@ -235,8 +235,6 @@ html[dir=ltr] .modal.open .opt:hover{transform:translateX(4px)}
   .copy{max-width:none}
   h1{font-size:clamp(52px,17vw,88px)}
   .lead{font-size:15px;max-width:none}
-  .cta{width:100%;justify-content:space-between;padding-inline-end:12px}
-  .cta .ic{order:2}
   .links{display:none}
   .lang{height:38px;min-width:42px}
   .logo span{display:none}
@@ -260,6 +258,17 @@ html[dir=ltr] .modal.open .opt:hover{transform:translateX(4px)}
   h1{margin-bottom:4px}
 }
 @media (min-width:901px) and (max-height:620px){.lead{display:none}}
+@media (min-width:601px) and (max-width:900px){
+  .copy{max-width:520px;margin-inline:auto;text-align:center}
+  .eyebrow{justify-content:center}
+  .en{text-align:center!important}
+  .cta{font-size:16px;gap:12px}
+  .cta .ic{width:46px;height:46px}
+}
+@media (max-width:600px){
+  .cta{width:100%;justify-content:space-between;padding-inline-end:12px}
+  .cta .ic{order:2}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv,.showcase{opacity:1;transform:none}
