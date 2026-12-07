@@ -174,6 +174,21 @@ html[dir=ltr] .cta{--dir:-1}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,30px);opacity:0;padding:12px 20px;border-radius:99px;background:#fff;color:var(--navy);font-weight:600;font-size:14px;transition:.4s var(--ease);pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- Featured video ---------- */
+.panel.video{aspect-ratio:auto;background:#000;border-color:rgba(63,213,208,.6);-webkit-box-reflect:unset;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 40px rgba(63,213,208,.18)}
+.panel.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.panel.video::before{display:none}
+.watch{position:absolute;top:12px;inset-inline-end:12px;z-index:4;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:rgba(255,106,43,.95);color:#fff;font-weight:600;font-size:13px;box-shadow:0 8px 22px rgba(255,106,43,.45);transition:transform .35s var(--ease)}
+.panel.video:hover .watch{transform:scale(1.08)}
+.lb-frame video{display:block;width:min(calc(100vw - 240px),calc((100vh - 240px)*16/9));width:min(calc(100vw - 240px),calc((100svh - 240px)*16/9));aspect-ratio:16/9;background:#000}
+.lb-thumbs button.isv{position:relative}
+.lb-thumbs button.isv::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;background:rgba(4,22,38,.4);color:#fff;font-size:14px}
+@media (max-width:700px){
+  .lb-frame video{width:calc(100vw - 16px)}
+  .lb.isvideo .lb-nav{top:68%}
+  .watch{font-size:11px;padding:6px 10px;top:8px;inset-inline-end:8px}
+}
+
 /* ---------- Lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:40;visibility:hidden;pointer-events:none;direction:ltr;color:#fff}
 .lb.open{visibility:visible;pointer-events:auto}
@@ -350,7 +365,7 @@ html[dir=ltr] .modal.open .opt:hover{transform:translateX(4px)}
 
   <footer class="foot">
     <div class="dots rv" id="dots" style="--i:6"></div>
-    <div class="counter rv" id="counter" style="--i:6">01 <span>/ 07</span></div>
+    <div class="counter rv" id="counter" style="--i:6">01 <span>/ 08</span></div>
     <div class="scroll rv" style="--i:6"><i></i><span data-i18n="foot">ميناء شناص — QS Maritime</span></div>
   </footer>
 </section>
@@ -418,13 +433,14 @@ const I18N = {
  ar:{title:'ميناء شناص | QS Maritime',tag:'ميناء شناص · سلطنة عُمان',home:'الرئيسية',site:'الموقع الرسمي',files:'الملفات والروابط',
   h1:'ميناء شناص',en:'Shinas Port',lead:'بوابتك البحرية للشحن والمناولة. نربط التجارة بالبحر عبر عمليات تحميل وتفريغ احترافية للحاويات والبضائع والمعدات الثقيلة من قلب الميناء.',
   cta:'استكشف الآن',foot:'ميناء شناص — QS Maritime',mt:'مرحباً بك',ms:'اختر ما تودّ الاطلاع عليه',o1:'زيارة الموقع الرسمي',o2:'الملف التعريفي للشركة',o3:'فرص الاستثمار في ميناء شناص',
-  hint:'اسحب لتقليب الصور · اضغط على الصورة لتكبيرها',pdf:'PDF · عرض وتحميل',toast:'سيتم إضافة الرابط قريباً',btn:'EN'},
+  hint:'اسحب لتقليب الصور · اضغط على الصورة لتكبيرها',watch:'شاهد بالصوت',pdf:'PDF · عرض وتحميل',toast:'سيتم إضافة الرابط قريباً',btn:'EN'},
  en:{title:'Shinas Port | QS Maritime',tag:'Shinas Port · Sultanate of Oman',home:'Home',site:'Official Website',files:'Files & Links',
   h1:'Shinas Port',en:'ميناء شناص',lead:'Your maritime gateway for shipping and cargo handling. We connect trade to the sea with professional loading and unloading of containers, cargo and heavy equipment, right from the heart of the port.',
   cta:'Explore Now',foot:'Shinas Port — QS Maritime',mt:'Welcome',ms:'Choose what you would like to view',o1:'Visit Official Website',o2:'Company Profile',o3:'Shinas Port Investment Opportunities',
-  hint:'Drag to flip · Tap a photo to enlarge',pdf:'PDF · View & download',toast:'Link coming soon',btn:'ع'}
+  hint:'Drag to flip · Tap a photo to enlarge',watch:'Watch with sound',pdf:'PDF · View & download',toast:'Link coming soon',btn:'ع'}
 };
 const SLIDES = [
+  {video:'media/shinas-port.mp4', src:'img/video-poster.webp', cap:'فيلم ميناء شناص التعريفي', capEn:'Shinas Port — introductory film', pos:'50% 50%'},
   {src:'img/p1.webp', cap:'شحن الهياكل الحديدية والمواد الإنشائية', capEn:'Steel structures and construction materials', pos:'50% 55%'},
   {src:'img/p3.webp', cap:'مناولة الحاويات بالرافعات', capEn:'Container handling with cranes',               pos:'50% 50%'},
   {src:'img/p5.webp', cap:'رفع وتحميل الألواح والبضائع الثقيلة', capEn:'Lifting and loading slabs and heavy cargo',      pos:'50% 50%'},
@@ -444,12 +460,25 @@ SLIDES.forEach((s,i)=>{
   const b = new Image(); b.src = s.src; b.alt=''; b.style.objectPosition = s.pos; bg.appendChild(b);
   const p = document.createElement('div');
   p.className = 'panel'; p.setAttribute('role','option');
-  p.innerHTML = `<img src="${s.src}" alt="${s.cap}" style="object-position:${s.pos}" draggable="false"><span class="num">${pad(i+1)}</span><span class="zoom"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>`;
+  const zoomIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+  if(s.video){
+    p.classList.add('video');
+    p.innerHTML = `<video src="${s.video}" poster="${s.src}" muted playsinline preload="metadata"></video><span class="num">${pad(i+1)}</span><span class="watch"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><span data-i18n="watch">شاهد بالصوت</span></span>`;
+  } else {
+    p.innerHTML = `<img src="${s.src}" alt="${s.cap}" style="object-position:${s.pos}" draggable="false"><span class="num">${pad(i+1)}</span><span class="zoom">${zoomIcon}</span>`;
+  }
   gal.appendChild(p);
   const d = document.createElement('button'); d.setAttribute('aria-label','#'+(i+1));
   d.addEventListener('click',()=>go(i)); dots.appendChild(d);
 });
 const bgs = [...bg.children], panels = [...gal.children], dotEls = [...dots.children];
+const VI = SLIDES.findIndex(s=>s.video), vid = panels[VI].querySelector('video');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function videoState(){
+  if(cur === VI && !lbOpen && !calm){ if(vid.ended) vid.currentTime = 0; vid.play().catch(()=>schedule()); }
+  else vid.pause();
+}
+vid.addEventListener('ended',()=>{ if(cur === VI && !lbOpen) setTarget(Math.round(target)+1); });
 let cur = 0, target = 0, pos = 0, timer, lang = 'ar', raf = 0, dragging = false;
 
 function capText(i){ return lang==='ar' ? SLIDES[i].cap : SLIDES[i].capEn; }
@@ -459,7 +488,7 @@ function applyLang(l){
   document.title = t.title;
   document.querySelectorAll('[data-i18n]').forEach(e=>{ e.textContent = t[e.dataset.i18n]; });
   document.getElementById('lang').textContent = t.btn;
-  panels.forEach((p,i)=>{ p.querySelector('img').alt = capText(i); });
+  panels.forEach((p,i)=>{ const m = p.querySelector('img'); if(m) m.alt = capText(i); });
   capt.textContent = capText(cur);
   try{ lbRefresh(); }catch(e){}
   try{ localStorage.setItem('lang',l); }catch(e){}
@@ -469,14 +498,21 @@ document.getElementById('lang').addEventListener('click',()=>applyLang(lang==='a
 /* 3D layout */
 function layout(){
   const step = Math.min(gal.clientWidth*0.2, 200);
+  const gw = gal.clientWidth, gh = gal.clientHeight;
+  const vw = Math.min(gw*(gw < 600 ? .98 : .86), gh*.94*16/9), pw = gh*.94*.75;
+  const vd = mod(VI - pos + N/2) - N/2, vf = Math.max(0, 1 - Math.abs(vd));
+  const vp = panels[VI];
+  vp.style.width = vw+'px'; vp.style.height = (vw*9/16)+'px'; vp.style.top = ((gh - vw*9/16)/2)+'px';
   panels.forEach((p,i)=>{
     let d = i - pos; d = mod(d + N/2) - N/2;
     const ad = Math.abs(d), sg = Math.sign(d), c = Math.min(ad,1);
-    const x = sg*(c*step*1.55 + Math.max(ad-1,0)*step*.62);
+    let x = sg*(c*step*1.55 + Math.max(ad-1,0)*step*.62);
+    /* make room around the wide video card when it is centred */
+    if(i !== VI) x += (sg*(gw/2 - pw*.22) - x) * vf * c;
     const z = -c*170 - Math.max(ad-1,0)*70;
     const ry = -Math.max(-1,Math.min(1,d))*42;
-    p.style.transform = `translateX(-50%) translateX(${x}px) translateZ(${z}px) rotateY(${ry}deg)`;
-    p.style.opacity = Math.max(0, Math.min(1, 1 - (ad-2.1)/0.9));
+    p.style.transform = `translateX(-50%) translateX(${x}px) translateZ(${z}px) rotateY(${ry}deg) scale(${i===VI ? 1 - c*(1 - Math.min(1,pw/vw)) : 1})`;
+    p.style.opacity = Math.max(0, Math.min(1, 1 - (ad-2.1)/0.9)) * (i===VI ? 1 : 1 - vf*Math.max(0,Math.min(1,ad-1)));
     p.style.zIndex = Math.round(100 - ad*10);
     p.style.setProperty('--dim', (c*.34).toFixed(2));
     p.style.pointerEvents = ad > 2.6 ? 'none' : '';
@@ -498,10 +534,11 @@ function sync(){
   dotEls.forEach((e,k)=>e.classList.toggle('on',k===i));
   counter.innerHTML = `${pad(i+1)} <span>/ ${pad(N)}</span>`;
   capn.textContent = pad(i+1); capt.textContent = capText(i);
+  videoState();
 }
 function setTarget(t){ target = t; sync(); kick(); schedule(); }
 function go(i){ const d = mod(i - Math.round(target) + N/2) - N/2; setTarget(Math.round(target) + d); }
-function schedule(){ clearTimeout(timer); if(!dragging && !hovering && !lbOpen) timer = setTimeout(()=>setTarget(Math.round(target)+1), DUR); }
+function schedule(){ clearTimeout(timer); if(cur === VI && !vid.paused) return; if(!dragging && !hovering && !lbOpen) timer = setTimeout(()=>setTarget(Math.round(target)+1), DUR); }
 
 /* init */
 let hovering = false;
@@ -559,34 +596,45 @@ const LBDUR = 4200, EASE = 'cubic-bezier(.2,.8,.2,1)';
 let lbIdx = 0, lbPlay = true, lbTimer, lbFocus;
 lb.style.setProperty('--lbdur', LBDUR+'ms');
 SLIDES.forEach((s,i)=>{
-  const b = document.createElement('button'); b.innerHTML = `<img src="${s.src}" alt="" draggable="false">`; b.setAttribute('aria-label','#'+(i+1));
+  const b = document.createElement('button'); b.innerHTML = `<img src="${s.src}" alt="" draggable="false">`; if(s.video) b.classList.add('isv'); b.setAttribute('aria-label','#'+(i+1));
   b.addEventListener('click',()=>lbJump(i)); lbThumbs.appendChild(b);
 });
 const lbThumbEls = [...lbThumbs.children];
 
 function makeSlide(i){
   const s = document.createElement('div'); s.className = 'lb-slide';
-  s.innerHTML = `<div class="lb-frame"><img src="${SLIDES[i].src}" alt="${capText(i)}" draggable="false"></div>`; return s;
+  const it = SLIDES[i];
+  s.innerHTML = it.video
+    ? `<div class="lb-frame"><video src="${it.video}" poster="${it.src}" controls playsinline></video></div>`
+    : `<div class="lb-frame"><img src="${it.src}" alt="${capText(i)}" draggable="false"></div>`;
+  const v = s.querySelector('video');
+  if(v) v.addEventListener('ended',()=>{ if(lbOpen && lbPlay && lbIdx === i) lbGo(1); });
+  return s;
 }
 function lbUI(i){
   lbCount.innerHTML = `${pad(i+1)} <span>/ ${pad(N)}</span>`; lbCap.textContent = capText(i);
   lbThumbEls.forEach((e,k)=>e.classList.toggle('on',k===i));
   const t = lbThumbEls[i]; lbThumbs.scrollTo({left: t.offsetLeft - lbThumbs.clientWidth/2 + t.clientWidth/2, behavior:'smooth'});
-  lbProg.classList.remove('run'); void lbProg.offsetWidth; if(lbPlay) lbProg.classList.add('run');
+  lbProg.classList.remove('run'); void lbProg.offsetWidth; if(lbPlay && !SLIDES[i].video) lbProg.classList.add('run');
+  lb.classList.toggle('isvideo', !!SLIDES[i].video);
+}
+function lbStartVideo(slide){
+  const v = slide.querySelector('video'); if(!v) return;
+  v.play().catch(()=>{ v.muted = true; v.play().catch(()=>{}); });
 }
 function lbRefresh(){ if(lbOpen){ lbCap.textContent = capText(lbIdx); } }
 function syncCarousel(i){
   const d = mod(i - Math.round(target) + N/2) - N/2; target = Math.round(target) + d; pos = target; sync(); layout();
 }
-function lbSchedule(){ clearTimeout(lbTimer); if(lbPlay && lbOpen) lbTimer = setTimeout(()=>lbGo(1), LBDUR); }
+function lbSchedule(){ clearTimeout(lbTimer); if(lbPlay && lbOpen && !SLIDES[lbIdx].video) lbTimer = setTimeout(()=>lbGo(1), LBDUR); }
 function lbShow(i, dir){
   const old = lbStage.querySelector('.lb-slide:not(.out)'), s = makeSlide(i); lbStage.appendChild(s); lbIdx = i;
   if(old){
-    old.classList.add('out');
+    old.classList.add('out'); const ov = old.querySelector('video'); if(ov) ov.pause();
     s.animate([{opacity:0,transform:`translateX(${dir*110}px) scale(1.06)`},{opacity:1,transform:'none'}],{duration:700,easing:EASE});
     old.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-dir*110}px) scale(.94)`}],{duration:700,easing:EASE,fill:'forwards'}).onfinish = ()=>old.remove();
   }
-  lbUI(i); syncCarousel(i); lbSchedule();
+  lbUI(i); syncCarousel(i); lbStartVideo(s); lbSchedule();
 }
 function lbGo(d){ lbShow(mod(lbIdx + d), d>0 ? 1 : -1); }
 function lbJump(i){ if(i !== lbIdx) lbShow(i, i > lbIdx ? 1 : -1); }
@@ -602,10 +650,11 @@ function flipFrames(frame, r){
 async function openLB(i, el){
   if(lbOpen) return;
   const r = el.getBoundingClientRect();
-  lbOpen = true; lbFocus = document.activeElement; clearTimeout(timer);
+  lbOpen = true; lbFocus = document.activeElement; clearTimeout(timer); vid.pause();
   lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); lb.classList.toggle('paused',!lbPlay);
   lbStage.innerHTML = ''; const s = makeSlide(i); lbStage.appendChild(s); lbIdx = i;
   const frame = s.firstElementChild; frame.style.opacity = 0;
+  lbStartVideo(s);
   try{ await frame.querySelector('img').decode(); }catch(e){}
   lbUI(i); syncCarousel(i);
   requestAnimationFrame(()=>{
@@ -620,7 +669,8 @@ function closeLB(){
   if(!lbOpen) return; lbOpen = false; clearTimeout(lbTimer);
   const slide = lbStage.querySelector('.lb-slide:not(.out)'), frame = slide && slide.firstElementChild;
   lb.classList.remove('show'); lbProg.classList.remove('run');
-  const done = ()=>{ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); lbStage.innerHTML=''; schedule(); lbFocus && lbFocus.focus && lbFocus.focus({preventScroll:true}); };
+  lbStage.querySelectorAll('video').forEach(v=>v.pause());
+  const done = ()=>{ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); lbStage.innerHTML=''; videoState(); schedule(); lbFocus && lbFocus.focus && lbFocus.focus({preventScroll:true}); };
   if(frame){
     const r = panels[lbIdx].getBoundingClientRect();
     frame.animate(flipFrames(frame, r).reverse(),{duration:600,easing:EASE,fill:'forwards'}).onfinish = done;
@@ -641,7 +691,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key===' ' && document.activeElement===document.body){ e.preventDefault(); document.getElementById('lbPlay').click(); }
 });
 let lbX = null, lbDragged = false, lbWheel = 0;
-lbStage.addEventListener('pointerdown',e=>{ lbX = e.clientX; lbDragged = false; });
+lbStage.addEventListener('pointerdown',e=>{ if(e.target.tagName==='VIDEO') return; lbX = e.clientX; lbDragged = false; });
 lbStage.addEventListener('pointerup',e=>{
   if(lbX === null) return; const dx = e.clientX - lbX; lbX = null;
   if(Math.abs(dx) > 50){ lbDragged = true; lbGo(dx < 0 ? 1 : -1); setTimeout(()=>lbDragged=false,50); }
